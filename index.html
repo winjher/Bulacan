@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO Bulacan</title>
+<style>
+:root{--blue:#9b2335;--blue-d:#6e1a28;--brown:#b8860b;--gold:#e0a526;--sand:#f6f3ee;--ink:#1f2a30;--muted:#617078;--card:#fff;--line:#e3dccf;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sand:#14191c;--ink:#e9eff2;--muted:#9fb0b8;--card:#1d2529;--line:#33414a;--blue:#e8838f;--blue-d:#f2aab2;--brown:#d2ad8f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:var(--safe-t) 0 calc(var(--safe-b) + 96px)}
+header{background:linear-gradient(135deg,#6e1a28,#9b2335 55%,#b8860b);color:#fff;padding:24px 18px 20px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px rgba(20,80,111,.25)}
+header h1{margin:0;font-size:1.5rem;font-weight:800}
+header p{margin:6px 0 0;font-size:.88rem;opacity:.95}
+.badge{display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700}
+nav{position:fixed;left:14px;right:14px;bottom:calc(14px + var(--safe-b));max-width:680px;margin:0 auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20;overflow:hidden}
+nav button{flex:1;padding:11px 2px;border:0;background:none;color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+nav button b{display:block;font-size:1.15rem}
+nav button.on{color:var(--blue-d);background:rgba(155,35,53,.1);border-bottom-color:var(--gold)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:1.15rem;margin:20px 0 8px;color:var(--blue-d)}
+.note{font-size:.8rem;color:var(--muted);line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:4px 0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.price{font-weight:800;color:var(--blue-d)}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--brown));color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:.84rem}
+.btn.alt{background:var(--card);color:var(--blue-d);border:2px solid var(--blue)}
+.pill{display:inline-block;font-size:.72rem;background:rgba(224,165,38,.2);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;font-weight:600}
+.alert{background:rgba(224,165,38,.16);border:1px solid var(--gold);border-radius:14px;padding:12px;font-size:.84rem;line-height:1.45;margin:10px 0}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--sand);color:var(--ink);font-family:inherit}
+.est{background:linear-gradient(135deg,#6e1a28,#b8860b);color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.est li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.88rem;list-style:none}
+.est ul{margin:6px 0 0;padding:0}.est .tot{font-weight:800;font-size:1.1rem;border-top:1px solid rgba(255,255,255,.35);margin-top:8px;padding-top:8px}
+.day{margin-top:12px}.day b{color:var(--blue-d)}
+.day ul{margin:6px 0 0 18px;padding:0;font-size:.88rem;color:var(--muted);line-height:1.6}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:12px;background:rgba(155,35,53,.12);border:1px solid var(--blue);font-weight:600;font-size:.9rem}
+iframe{width:100%;height:260px;border:0;border-radius:14px}
+.log{font-size:.8rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;font-size:.78rem;color:var(--muted);padding:16px}
+
+/* ---------- Chat (same design as GO Marinduque and GO Batangas) ---------- */
+.chat-fab{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));color:#fff;border:3px solid #fff;font-size:1.6rem;padding:0;box-shadow:0 6px 20px rgba(110,26,40,.35);cursor:pointer;z-index:50}
+.chat-panel{position:fixed;right:16px;bottom:calc(150px + var(--safe-b));width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;z-index:50}
+.chat-panel.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--blue),var(--brown));color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{width:auto;margin:0;padding:0 6px;background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sand)}
+.bubble{max-width:82%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.4;white-space:pre-line}
+.bubble.bot{background:var(--card);color:var(--ink);align-self:flex-start;border:1px solid var(--line)}
+.bubble.me{background:var(--blue);color:#fff;align-self:flex-end}
+.actrow{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.actrow button{padding:7px 12px;font-size:.8rem;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:999px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips button{padding:6px 10px;font-size:.8rem;background:var(--card);color:var(--blue-d);border:1px solid var(--blue);border-radius:999px;cursor:pointer}
+.chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;padding:10px;font-size:.95rem}
+.chat-form button{width:auto;margin:0;padding:10px 14px;background:var(--blue);color:#fff;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏛️ GO Bulacan</h1>
+  <p>Revolution history, old churches, sweets and rivers. Every trip here is by land.</p>
+  <span class="badge">🚌 Land travel only · no ferry</span>
+</header>
+
+<main>
+<section id="tours" class="sec on">
+  <h2>Bulacan tours and places</h2>
+  <p class="note" style="margin-top:0">All places below can be reached by road. Distances are estimates from Malolos City.</p>
+  <div class="alert">⚠️ <b>Check before you go:</b> Low-lying Bulacan towns can flood during heavy rain, and some roads close. Check PAGASA for weather and road conditions. At Biak-na-Bato, trails and caves can be slippery after rain.</div>
+  <div id="spotList"></div>
+</section>
+
+<section id="plan" class="sec">
+  <h2>Sample Bulacan itineraries</h2>
+  <p class="note" style="margin-top:0">Ready-made land routes. Drive times are rough. Confirm opening hours, road conditions and your pickup time before you travel.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" id="itinBtns"></div>
+  <div id="itinBody"></div>
+</section>
+
+<section id="stay" class="sec">
+  <h2>Where to stay</h2>
+  <p class="note" style="margin-top:0">Pick an area first, then book a place there. Hotel and resort listings can be added once owners register.</p>
+  <div id="stayList"></div>
+</section>
+
+<section id="ride" class="sec">
+  <h2>Land transfer and getting here</h2>
+  <div class="card">
+    <h3>🚌 Getting to Bulacan by land</h3>
+    <p>Bulacan is just north of Metro Manila. By car, take NLEX and exit at the town you need. Buses and jeepneys run to Malolos and other Bulacan towns from terminals such as Monumento in Caloocan and Cubao. The trip usually takes 1 to 2 hours, depending on traffic. Check current schedules and fares before you travel.</p>
+    <p>Towns in Bulacan are spread out, so a private van with a driver is easier for a multi-stop heritage trip.</p>
+  </div>
+
+  <form class="card" id="rideForm" onsubmit="return false">
+    <h3>Reserve a private land transfer</h3>
+    <label for="rName">Full name *</label><input id="rName">
+    <label for="rPhone">Phone / WhatsApp / Viber *</label><input id="rPhone">
+    <label for="rFrom">Pickup address *</label><input id="rFrom" placeholder="e.g. Cubao, Quezon City or Monumento, Caloocan">
+    <label for="rDest">Main destination *</label><select id="rDest" onchange="quote()"></select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label for="rDate">Date *</label><input id="rDate" type="date"></div>
+      <div><label for="rTime">Pickup time *</label><input id="rTime" type="time"></div>
+      <div><label for="rPax">Passengers *</label><input id="rPax" type="number" min="1" value="4" oninput="quote()"></div>
+      <div><label for="rDays">Days</label><input id="rDays" type="number" min="1" value="1" oninput="quote()"></div>
+    </div>
+    <label for="rNotes">Notes (luggage, child seat, accessibility)</label><textarea id="rNotes" rows="2"></textarea>
+    <div class="est"><strong>Estimate</strong><ul id="qLines"></ul><div class="tot" id="qTot"></div>
+      <div style="font-size:.76rem;opacity:.9;margin-top:6px">Estimate only. Fuel, tolls, parking and overnight driver costs may be extra. Our team confirms the final price.</div></div>
+    <button type="button" class="btn" style="margin-top:12px" onclick="reserve()">Reserve my transfer</button>
+    <div class="msg" id="rMsg" role="status"></div>
+  </form>
+  <h2>My requests on this device</h2>
+  <div id="myRides"></div>
+</section>
+
+<section id="map" class="sec">
+  <h2>Find your way</h2>
+  <label for="mapSel">Place</label><select id="mapSel" onchange="renderMap()"></select>
+  <div class="card" style="margin-top:12px">
+    <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+    <h3 id="mapName" style="margin-top:10px"></h3>
+    <p id="mapAddr"></p><p id="mapKm"></p>
+    <a id="mapLink" target="_blank" rel="noopener" class="btn sm alt" style="text-decoration:none;margin-top:6px">Open in Google Maps ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>GO Bulacan · A land-travel guide · Plans and prices are estimates</footer>
+
+<nav>
+  <button class="on" data-t="tours"><b>🌋</b>Tours</button>
+  <button data-t="plan"><b>🗺️</b>Itinerary</button>
+  <button data-t="stay"><b>🏨</b>Stay</button>
+  <button data-t="ride"><b>🚐</b>Ride</button>
+  <button data-t="map"><b>📍</b>Map</button>
+</nav>
+
+<!-- Chat -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="GO Bulacan assistant">
+  <div class="chat-head">
+    <span>GO Bulacan Assistant</span>
+    <button type="button" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" aria-label="Ask about tours, stays, rides, itineraries" placeholder="Ask about tours, stays, rides…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function(){
+var CFG={ENDPOINT:'https://script.google.com/macros/s/AKfycbzDvAdSX4hF030Ul4riZRbryHYyHFDKYxeR5J556oOO0tenLPpuyyh0kQmFtv-xB7JL/exec',FLEET:[{l:'Luxury MPV',min:1,max:5,d:9000},{l:'Spacious Van',min:6,max:12,d:6000},{l:'Compact Bus / Coaster',min:13,max:25,d:9500},{l:'Full-Size Coach',min:26,max:49,d:15000}]};
+var SPOTS=[
+{id:'malolos',icon:'🏛️',name:'Malolos Heritage Trail',town:'Malolos',km:2,q:'Barasoain Church Malolos Bulacan',tags:['History','Heritage'],desc:'Visit Barasoain Church, the Casa Real Shrine and the Malolos Cathedral, sites tied to the 1898 Malolos Congress and the First Philippine Republic.'},
+{id:'hiyas',icon:'🖼️',name:'Hiyas ng Bulacan Provincial Museum',town:'Malolos',km:2,q:'Hiyas ng Bulacan Provincial Museum Malolos',tags:['Museum','Culture'],desc:'The provincial museum and cultural center in Malolos, a good first stop for Bulacan’s history, art and crafts.'},
+{id:'paombong',icon:'🍶',name:'Paombong Vinegar Makers',town:'Paombong',km:13,q:'Paombong Bulacan vinegar',tags:['Food','Local craft'],desc:'Paombong is known for its traditional vinegar. Visit local makers and take home a bottle.'},
+{id:'calumpit',icon:'⛪',name:'Calumpit Church and Historic Bridge',town:'Calumpit',km:15,q:'Calumpit Church Bulacan',tags:['History','Church'],desc:'One of Bulacan’s oldest church towns, and a site of battles during the Philippine-American War.'},
+{id:'kakarong',icon:'🗿',name:'Kakarong de Sili Shrine',town:'Pandi',km:22,q:'Kakarong de Sili Shrine Pandi Bulacan',tags:['History','Shrine'],desc:'A shrine marking the site of an 1896 revolutionary stronghold in Pandi.'},
+{id:'baliuag',icon:'🍗',name:'Baliuag Church and Lechon Manok',town:'Baliuag',km:25,q:'Baliuag Church Bulacan',tags:['Church','Food'],desc:'See the old Baliuag church and taste the town’s famous roasted chicken.'},
+{id:'biak',icon:'⛰️',name:'Biak-na-Bato National Park',town:'San Miguel',km:50,q:'Biak-na-Bato National Park San Miguel Bulacan',tags:['Nature','Caves','History'],desc:'Forested hills, caves and a river tied to the 1897 Biak-na-Bato republic. Go early, wear grippy shoes and bring water.'},
+{id:'sweets',icon:'🍬',name:'Bulacan Sweets Trail',town:'San Miguel',km:48,q:'San Miguel Bulacan pastillas',tags:['Food','Souvenirs'],desc:'Bulacan is famous for sweets. Look for pastillas in San Miguel, and pair them with chicharon and local rice cakes.'}
+];
+var STAYS=[
+{icon:'🏛️',name:'Malolos',best:'Heritage and short city breaks',desc:'Hotels near Barasoain Church, the museum and the town center.'},
+{icon:'🍗',name:'Baliuag',best:'Central Bulacan',desc:'A good base between Malolos, Pandi and San Miguel, with restaurants nearby.'},
+{icon:'⛰️',name:'San Miguel',best:'Biak-na-Bato and early starts',desc:'Simple stays close to the park for morning visits.'},
+{icon:'🛣️',name:'Plaridel and Guiguinto',best:'Easy highway access',desc:'Hotels close to the expressway, useful for late arrivals and early departures.'},
+{icon:'🏙️',name:'Meycauayan and Marilao',best:'Near Metro Manila',desc:'Practical stays for short trips from the city.'}
+];
+var IT={
+1:{t:'1-Day Malolos Heritage Trip',d:[
+ {h:'Day 1: Malolos',s:['Leave Manila early and drive north via NLEX','Barasoain Church','Casa Real Shrine and Malolos Cathedral','Hiyas ng Bulacan Provincial Museum','Local lunch and sweets, then return to Manila']}]},
+2:{t:'2-Day Heritage and Food Trip',d:[
+ {h:'Day 1: Malolos, Calumpit and Paombong',s:['Barasoain Church and Casa Real Shrine','Calumpit Church and historic bridge','Paombong vinegar makers','Overnight in Malolos']},
+ {h:'Day 2: Baliuag and Pandi',s:['Baliuag Church','Lechon manok lunch','Kakarong de Sili Shrine, Pandi','Return to Manila']}]},
+3:{t:'3-Day Bulacan Loop',d:[
+ {h:'Day 1: Malolos',s:['Barasoain Church, Casa Real Shrine and Cathedral','Hiyas ng Bulacan Museum','Overnight in Malolos']},
+ {h:'Day 2: Calumpit, Paombong and Pandi',s:['Calumpit Church and bridge','Paombong vinegar makers','Kakarong de Sili Shrine','Overnight in Baliuag']},
+ {h:'Day 3: Baliuag and San Miguel',s:['Baliuag Church and lechon manok','Biak-na-Bato National Park','Pastillas and sweets in San Miguel','Departure']}]}
+};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return 'PHP '+Number(n).toLocaleString('en-PH')}
+function lj(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+
+/* tabs */
+function tab(t){
+  document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id===t)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelector('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tab(b.dataset.t)});
+
+/* tours */
+$('spotList').innerHTML=SPOTS.map(function(s){
+  return '<div class="card"><h3>'+s.icon+' '+esc(s.name)+'</h3><div class="note">📍 '+esc(s.town)+', Bulacan · about '+s.km+' km from Malolos City</div><p>'+esc(s.desc)+'</p>'+
+  '<div>'+s.tags.map(function(t){return '<span class="pill">'+esc(t)+'</span>'}).join('')+'</div>'+
+  '<div class="row"><button class="btn sm alt" data-a="map" data-id="'+s.id+'">Map</button><button class="btn sm" data-a="ride" data-id="'+s.id+'">Reserve a ride</button></div></div>';
+}).join('');
+$('spotList').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var i=SPOTS.map(function(s){return s.id}).indexOf(b.dataset.id);
+  if(b.dataset.a==='map'){$('mapSel').value=i;renderMap();tab('map')}
+  if(b.dataset.a==='ride'){$('rDest').value=i;quote();tab('ride')}
+});
+
+/* itineraries */
+function showIt(n){
+  var it=IT[n];
+  $('itinBody').innerHTML='<div class="card" style="margin-top:12px"><h3>🗺️ '+esc(it.t)+'</h3>'+it.d.map(function(d){
+    return '<div class="day"><b>'+esc(d.h)+'</b><ul>'+d.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  }).join('')+'<div class="row"><button class="btn sm" id="itBook">Reserve a ride for this trip</button></div></div>';
+  $('itBook').addEventListener('click',function(){$('rDays').value=n;quote();tab('ride')});
+  document.querySelectorAll('#itinBtns button').forEach(function(b){b.className='btn sm'+(+b.dataset.n===n?'':' alt')});
+}
+$('itinBtns').innerHTML=[1,2,3].map(function(n){return '<button class="btn sm alt" data-n="'+n+'">🗓️ '+n+'-Day</button>'}).join('');
+$('itinBtns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showIt(+b.dataset.n)});
+showIt(2);
+
+/* stay */
+$('stayList').innerHTML=STAYS.map(function(s){return '<div class="card"><h3>'+s.icon+' '+esc(s.name)+'</h3><span class="pill">Best for: '+esc(s.best)+'</span><p>'+esc(s.desc)+'</p></div>'}).join('');
+
+/* ride */
+$('rDest').innerHTML=SPOTS.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+' ('+esc(s.town)+')</option>'}).join('');
+$('rDate').min=new Date().toISOString().slice(0,10);
+function veh(p){var f=CFG.FLEET.filter(function(x){return p>=x.min&&p<=x.max})[0];if(f)return{l:f.l,d:f.d};var b=CFG.FLEET[CFG.FLEET.length-1],n=Math.ceil(p/b.max);return{l:n+' × '+b.l,d:b.d*n}}
+function quote(){
+  var p=Math.max(1,parseInt($('rPax').value,10)||1),d=Math.max(1,parseInt($('rDays').value,10)||1),v=veh(p),t=v.d*d;
+  $('qLines').innerHTML='<li><span>'+esc(v.l)+' with driver × '+d+' day(s)</span><span>'+money(t)+'</span></li>';
+  $('qTot').textContent='Total: '+money(t);
+  return{v:v,d:d,p:p,t:t};
+}
+function renderRides(){
+  var r=lj('gbl_rides',[]);
+  $('myRides').innerHTML=r.length?r.map(function(x){return '<div class="log"><b>'+esc(x.ref)+'</b> · '+esc(x.dest)+' · '+esc(x.date)+' '+esc(x.time)+' · '+x.pax+' pax · '+money(x.est)+'</div>'}).join(''):'<p class="note">No requests yet.</p>';
+}
+window.reserve=async function(){
+  var v=function(i){return $(i).value.trim()};
+  if(!v('rName')||!v('rPhone')||!v('rFrom')||!v('rDate')||!v('rTime')){alert('Please complete all required fields (marked *).');return}
+  var q=quote(),ref='GBL-'+Date.now().toString(36).toUpperCase();
+  var ride={ref:ref,name:v('rName'),phone:v('rPhone'),from:v('rFrom'),dest:SPOTS[+$('rDest').value].name,date:v('rDate'),time:v('rTime'),pax:q.p,days:q.d,est:q.t,notes:v('rNotes'),created:new Date().toISOString()};
+  var r=lj('gbl_rides',[]);r.unshift(ride);
+  try{localStorage.setItem('gbl_rides',JSON.stringify(r))}catch(e){}
+  if(CFG.ENDPOINT){try{await fetch(CFG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({type:'bulacan_ride'},ride))})}catch(e){}}
+  var m=$('rMsg');m.textContent='Request saved. Your reference is '+ref+'. We will confirm your pickup time and final price.';m.style.display='block';
+  $('rideForm').reset();$('rPax').value=4;$('rDays').value=1;quote();renderRides();
+};
+window.quote=quote;
+
+/* map */
+$('mapSel').innerHTML=SPOTS.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join('');
+function renderMap(){
+  var s=SPOTS[+$('mapSel').value]||SPOTS[0],q=encodeURIComponent(s.q);
+  $('mapFrame').src='https://www.google.com/maps?q='+q+'&output=embed';
+  $('mapLink').href='https://www.google.com/maps/search/?api=1&query='+q;
+  $('mapName').textContent=s.icon+' '+s.name;
+  $('mapAddr').textContent='📍 '+s.town+', Bulacan';
+  $('mapKm').textContent='About '+s.km+' km from Malolos City (estimated)';
+}
+window.renderMap=renderMap;
+
+/* ---------- CHAT ---------- */
+var CHAT_GREETING="Hi! 👋 I'm the GO Bulacan assistant. I can help with heritage tours, churches, sweets, itineraries, places to stay, land transfers and bookings. Everything here is reached by road. What would you like to know?";
+var CHAT_FALLBACK="I'm not sure about that yet. You can reserve a land transfer or ask our team directly. We reply within 24 hours.";
+
+function chatMatch(text,key){
+  var k=key.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(^|[^a-z])'+k).test(text);
+}
+
+var CHAT_FAQ=[
+ {keys:['itinerar','1 day','1-day','2 day','2-day','3 day','3-day','sample trip','plan my trip'],
+  reply:"Here are three ready-made Bulacan routes:\n\n1-Day Malolos Heritage Trip: Barasoain Church, Casa Real Shrine, Malolos Cathedral and the provincial museum.\n\n2-Day Heritage and Food Trip: Malolos, Calumpit and Paombong on day one, then Baliuag and Pandi on day two.\n\n3-Day Bulacan Loop: Malolos, then Calumpit, Paombong and Pandi, then Baliuag and San Miguel with Biak-na-Bato.\n\nOpen the Itinerary tab for the full day plans. Would you like a custom route? 😊",
+  actions:[{label:'View itineraries',go:'plan'},{label:'Reserve a transfer',go:'ride'}]},
+
+ {keys:['malolos','barasoain','casa real','congress','republic','history','heritage','museum','hiyas'],
+  reply:"Malolos is the heart of Bulacan’s history. Barasoain Church, the Casa Real Shrine and the Malolos Cathedral are tied to the 1898 Malolos Congress and the First Philippine Republic. The Hiyas ng Bulacan Provincial Museum is a good first stop for the province’s history, art and crafts.",
+  actions:[{label:'See Malolos',go:'tours'},{label:'Map Malolos',go:'map'}]},
+
+ {keys:['biak','biak-na-bato','cave','caves','hike','hiking','trail','nature','park','climb'],
+  reply:"Biak-na-Bato National Park in San Miguel has forested hills, caves and a river tied to the 1897 Biak-na-Bato republic. Go early, wear grippy shoes and bring water. Trails and caves can be slippery after rain.\n\nCheck PAGASA for weather before you go.",
+  actions:[{label:'See Biak-na-Bato',go:'tours'},{label:'Map the park',go:'map'}]},
+
+ {keys:['sweet','sweets','pastillas','chicharon','rice cake','food','eat','lechon','manok','vinegar','paombong','baliuag','longganisa'],
+  reply:"Bulacan is known for its food:\n• Pastillas and other sweets in San Miguel\n• Paombong vinegar, made by local makers who welcome visitors\n• Lechon manok, the roasted chicken of Baliuag\n\nAsk at local shops for pastillas and chicharon to take home.",
+  actions:[{label:'See food stops',go:'tours'}]},
+
+ {keys:['calumpit','church','bridge','pandi','kakarong','shrine'],
+  reply:"Churches and shrines to visit:\n• Calumpit Church and its historic bridge, a site of battles during the Philippine-American War.\n• Baliuag Church, with lechon manok nearby.\n• Kakarong de Sili Shrine in Pandi, marking an 1896 revolutionary stronghold.",
+  actions:[{label:'See churches and shrines',go:'tours'}]},
+
+ {keys:['stay','hotel','hotels','resort','accommodation','sleep','where to stay','room','homestay'],
+  reply:"Places to stay by area:\n• Malolos: near Barasoain Church, the museum and the town center.\n• Baliuag: a central base with restaurants nearby.\n• San Miguel: simple stays close to Biak-na-Bato.\n• Plaridel and Guiguinto: close to the expressway.\n• Meycauayan and Marilao: near Metro Manila.\n\nHotel and resort listings can be added once owners register.",
+  actions:[{label:'See stays',go:'stay'}]},
+
+ {keys:['ride','rides','transfer','van','driver','pickup','pick up','private','book a ride','reserve'],
+  reply:"We arrange private land transfers with a driver. Choose your pickup, destination, date and passengers, and the estimate updates as you go. Vehicles are sized by group: MPV for 1 to 5, van for 6 to 12, bus or coaster for larger groups.\n\nFuel, tolls, parking and overnight driver costs may be extra.",
+  actions:[{label:'Reserve a transfer',go:'ride'}]},
+
+ {keys:['bus','terminal','monumento','cubao','nlex','how to get','getting here','travel from','from manila','jeepney'],
+  reply:"Bulacan is just north of Metro Manila. By car, take NLEX and exit at the town you need. Buses and jeepneys run to Malolos and other towns from Monumento in Caloocan and Cubao. The trip usually takes 1 to 2 hours, depending on traffic. Check schedules and fares before you travel.",
+  actions:[{label:'Land transfer options',go:'ride'}]},
+
+ {keys:['price','cost','rate','how much','quote','fare','fee'],
+  reply:"A private transfer is priced by vehicle and days. Current estimates:\n• Luxury MPV (1 to 5 pax): PHP 9,000 per day\n• Spacious Van (6 to 12 pax): PHP 6,000 per day\n• Compact Bus / Coaster (13 to 25 pax): PHP 9,500 per day\n• Full-Size Coach (26 to 49 pax): PHP 15,000 per day\n\nThe final price is confirmed by our team.",
+  actions:[{label:'Get an estimate',go:'ride'}]},
+
+ {keys:['weather','forecast','rain','storm','typhoon','pagasa','flood','flooding','road','safe','safety','alert'],
+  reply:"Check before you travel:\n• PAGASA for weather and typhoon signals.\n• Road conditions, since low-lying Bulacan towns can flood during heavy rain and some roads close.\n\nOutdoor plans like caves and trails at Biak-na-Bato can be slippery after rain.",
+  actions:[{label:'See the alert notice',go:'tours'}]},
+
+ {keys:['map','maps','address','where','location','directions'],
+  reply:"Open the Map tab to see each place's location, its distance from Malolos City, and a link to Google Maps.",
+  actions:[{label:'Open map',go:'map'}]},
+
+ {keys:['ferry','boat','island','ship'],
+  reply:"GO Bulacan covers land travel only. For ferries and island trips in Marinduque, use the GO Marinduque site.",
+  actions:[{label:'Back to tours',go:'tours'}]},
+
+ {keys:['contact','whatsapp','viber','email','phone','call','human','agent','team'],
+  reply:"Reserve a transfer from the Ride tab and include your WhatsApp or Viber number. Our team replies within 24 hours.",
+  actions:[{label:'Reserve a transfer',go:'ride'}]},
+
+ {keys:['my booking','my bookings','my request','request status','reference'],
+  reply:"Requests made on this device appear in the Ride tab under My requests, with their reference numbers. Keep your reference to follow up with our team.",
+  actions:[{label:'Open my requests',go:'ride'}]}
+];
+
+var CHAT_CHIPS=['Tours','Itinerary','Stay','Transfers','Prices','Food and sweets'];
+
+function toggleChat(){
+  var p=$('chatPanel'),open=!p.classList.contains('open');
+  p.classList.toggle('open',open);
+  if(open){if(!chatStarted)startChat();$('chatInput').focus()}
+}
+var chatStarted=false;
+function startChat(){
+  chatStarted=true;
+  addBubble(CHAT_GREETING,'bot');
+  $('chatChips').innerHTML=CHAT_CHIPS.map(function(c){return '<button type="button" data-q="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+}
+function addBubble(text,cls){
+  var b=document.createElement('div');b.className='bubble '+cls;b.textContent=text;
+  $('chatBody').appendChild(b);$('chatBody').scrollTop=$('chatBody').scrollHeight;
+}
+function addActions(list){
+  var row=document.createElement('div');row.className='actrow';
+  list.forEach(function(a){
+    var btn=document.createElement('button');btn.type='button';btn.dataset.go=a.go;btn.textContent=a.label;row.appendChild(btn);
+  });
+  $('chatBody').appendChild(row);$('chatBody').scrollTop=$('chatBody').scrollHeight;
+}
+function chatAnswer(text){
+  var s=text.toLowerCase();
+  var hit=CHAT_FAQ.filter(function(f){return f.keys.some(function(k){return chatMatch(s,k)})})[0];
+  if(hit)return hit;
+  return{reply:CHAT_FALLBACK,actions:[{label:'Reserve a transfer',go:'ride'},{label:'See tours',go:'tours'}]};
+}
+function ask(text){
+  if(!text.trim())return;
+  addBubble(text,'me');
+  var a=chatAnswer(text);
+  setTimeout(function(){addBubble(a.reply,'bot');if(a.actions)addActions(a.actions)},300);
+}
+$('chatForm').addEventListener('submit',function(e){
+  e.preventDefault();ask($('chatInput').value);$('chatInput').value='';
+});
+$('chatChips').addEventListener('click',function(e){if(e.target.dataset.q)ask(e.target.dataset.q)});
+$('chatBody').addEventListener('click',function(e){
+  var go=e.target.dataset.go;
+  if(go){toggleChat();tab(go)}
+});
+window.toggleChat=toggleChat;
+
+renderMap();quote();renderRides();
+})();
+</script>
+</body>
+</html>
